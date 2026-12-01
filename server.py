@@ -13,8 +13,8 @@ from ollama_backend import OllamaError, chat_with_ollama
 
 BASE = Path(__file__).resolve().parent
 WEB_DIR = BASE / "web"
-HOST = "127.0.0.1"
-PORT = 8000
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", "8000))
 OLLAMA_HOST = os.environ.get("NOMI_OLLAMA_HOST", "http://127.0.0.1:11434")
 MODEL_NAME = os.environ.get("NOMI_MODEL", "qwen3.5:2b").strip() or "qwen3.5:2b"
 DEFAULT_ENGINE = os.environ.get("NOMI_ENGINE", "ollama").strip().lower()
