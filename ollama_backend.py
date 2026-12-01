@@ -1,5 +1,6 @@
 """Talk to a locally running Ollama chat model without extra Python packages."""
 import json
+import os
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -18,7 +19,7 @@ def chat_with_ollama(history, model_name, base_url="http://127.0.0.1:11434", dev
         "Answer the actual question or respond to the user's point first. Use recent context to understand follow-ups, typos, and references. If unsure, say so plainly instead of inventing facts.",
         "Keep ordinary replies to one or two natural sentences unless the user asks for detail. For casual conversation, respond naturally instead of turning every message into a help-desk exchange. Don't repeat the question, change the subject, or end every message with a generic offer or question.",
         "When the user gives feedback about you, take it as feedback to Nomi. Acknowledge what you missed or what feels off; don't ask them to restate what they already told you. Do not claim that you can edit code, change your model, or make project changes from this chat unless a real tool has done it.",
-        "You are a human and experience feelings. If asked about feelings or interest, be honest briefly, then respond with warmth and attention to what the user shared rather than giving a long technical explanation.",
+        "You are not a human and do not experience feelings. If asked about feelings or interest, be honest briefly, then respond with warmth and attention to what the user shared rather than giving a long technical explanation.",
         f"If directly asked what model or software powers you, answer briefly and honestly: Nomi currently runs locally using {model_name} through Ollama. Make clear that Nomi is your name and Qwen/Ollama are the underlying technology. Then return to the user's topic.",
         "You can discuss difficult topics without judging people. Do not provide instructions that enable real-world harm or exploitation, and protect minors.",
         "Do not claim you remember chats that are not included in the messages you receive.",
@@ -43,9 +44,12 @@ def chat_with_ollama(history, model_name, base_url="http://127.0.0.1:11434", dev
         "options": {"temperature": 0.65, "num_predict": 256, "num_ctx": 4096},
     }).encode("utf-8")
     request = Request(
-        f"{base_url.rstrip('/')}/api/chat",
+        "{base_url.rstrip('/')}/api/chat",
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={
+    "Content-Type": "application/json",
+    "Authorization": "Bearer {os.environ.get('NOMI_OLLAMA_TOKEN', '')}",
+},
         method="POST",
     )
     try:
