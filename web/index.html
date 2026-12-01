@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d1825">
+  <link rel="icon" type="image/svg+xml" href="nomi-mark.svg">
+  <title>Nomi — a little room to think</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversation navigation">
+      <a class="brand" href="#" aria-label="Nomi home"><img class="brand-mark" src="nomi-mark.svg" alt=""><span>nomi</span></a>
+      <button class="new-chat" id="new-chat"><span aria-hidden="true">＋</span> New conversation</button>
+      <div class="side-label">RECENT CHATS</div>
+      <nav class="conversation-list" id="conversation-list" aria-label="Recent conversations"></nav>
+      <div class="sidebar-note"><span class="note-star">✳</span><div class="note-label">A WORK IN PROGRESS</div><p>Small model. Big notebook energy.</p></div>
+      <div class="sidebar-bottom">
+        <button class="account-button" id="account-button"><span class="avatar" id="account-avatar">?</span><span class="account-label"><strong id="account-name">Guest space</strong><small id="account-caption">Chats clear when this tab closes</small></span><span class="account-chevron">⌄</span></button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Open menu">☰</button>
+        <div class="model-picker"><span class="status-dot"></span> Nomi <span class="model-tag" id="model-label">QWEN · LOCAL</span><span class="active-title" id="active-title">New conversation</span></div>
+        <div class="top-actions"><button class="top-action" id="engine-toggle" title="Switch language engine">Try Nomi model</button><button class="top-action" id="clear-chats" title="Clear guest chats from this tab">Clear chats</button></div>
+      </header>
+
+      <section class="chat" id="chat" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orbit"><span class="orbit-dot"></span><img class="orbit-core" src="nomi-mark.svg" alt="Nomi's purple spark logo"></div>
+          <p class="eyebrow">A SMALL THING, MADE WITH CURIOSITY</p>
+          <h1>Hey.<br><em>What’s rattling around in there?</em></h1>
+          <p class="welcome-copy">Questions, half-baked ideas, weird little curiosities. Toss one in.</p>
+          <div class="welcome-stamp"><span>✳</span> A tiny model, learning as it goes <span>✳</span></div>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="Help me come up with a fun weekend project"><span class="prompt-icon coral">✳</span><span><strong>Make something</strong><small>A fun weekend project</small></span><span class="prompt-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Explain how neural networks learn in a simple way"><span class="prompt-icon lilac">⌘</span><span><strong>Learn a new thing</strong><small>Explain it simply</small></span><span class="prompt-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Help me organize my thoughts about a big decision"><span class="prompt-icon gold">◌</span><span><strong>Sort through an idea</strong><small>One thought at a time</small></span><span class="prompt-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Write a short, cozy story about a tiny lighthouse"><span class="prompt-icon mint">✎</span><span><strong>Get creative</strong><small>Start a little story</small></span><span class="prompt-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <textarea id="message-input" rows="1" maxlength="3000" placeholder="Message Nomi…" aria-label="Message Nomi" autocomplete="off"></textarea>
+          <div class="composer-tools"><span class="composer-hint">Nomi, powered by a model on your computer.</span><button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>↑</button></div>
+        </form>
+        <p class="notice" id="notice" role="status" hidden></p>
+        <p class="fine-print" id="storage-note">Guest chats last only until you close this tab. Create an account to save chats on this computer.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="dialog-backdrop" id="account-dialog" hidden>
+    <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button type="button" class="dialog-close" id="account-close" aria-label="Close account panel">×</button>
+      <p class="eyebrow">YOUR LITTLE CORNER</p>
+      <h2 id="account-title">Keep your chats</h2>
+      <p class="dialog-copy" id="account-copy">A local account saves chats on this computer. Guest chats disappear when this tab closes.</p>
+      <div id="account-auth-view">
+        <div class="account-tabs"><button type="button" class="account-tab active" data-mode="login">Sign in</button><button type="button" class="account-tab" data-mode="register">Create account</button></div>
+        <form id="account-form" class="account-form">
+          <label for="account-username">Username</label><input id="account-username" name="username" minlength="3" maxlength="24" autocomplete="username" required>
+          <label for="account-password">Password</label><input id="account-password" name="password" type="password" minlength="10" maxlength="256" autocomplete="current-password" required>
+          <p class="account-help" id="account-help">Use 10 or more characters. This prototype has no password reset.</p>
+          <p class="account-error" id="account-error" role="status" hidden></p>
+          <button class="new-chat account-submit" type="submit" id="account-submit">Sign in</button>
+        </form>
+      </div>
+      <div id="account-signed-view" hidden>
+        <p class="signed-in-as" id="signed-in-as"></p>
+        <div class="creator-claim" id="creator-claim" hidden>
+          <p>Have the one-time creator code from the Nomi server window? Claim the private developer area here.</p>
+          <form id="creator-claim-form" class="claim-form">
+            <label for="creator-key">Creator access code</label>
+            <input id="creator-key" name="creatorKey" autocomplete="off" required>
+            <p class="account-error" id="creator-error" role="status" hidden></p>
+            <button class="top-action" type="submit" id="creator-claim-button">Unlock creator area</button>
+          </form>
+        </div>
+        <section class="developer-tools" id="developer-tools" hidden aria-labelledby="developer-title">
+          <div class="developer-badge">✳ CREATOR MODE</div>
+          <h3 id="developer-title">Private Nomi notes</h3>
+          <p>These notes are sent only when you’re signed in to the creator account and using Qwen. Other accounts can’t read them. Nomi’s own experimental model can’t use private system notes yet.</p>
+          <label for="developer-note">What should Nomi know in creator chats?</label>
+          <textarea id="developer-note" maxlength="2000" rows="4" placeholder="Optional private context for Nomi…"></textarea>
+          <button class="top-action" type="button" id="developer-save">Save private notes</button>
+          <p class="developer-status" id="developer-status" role="status"></p>
+        </section>
+        <button class="top-action account-logout" type="button" id="account-logout">Sign out</button>
+      </div>
+      <p class="account-footnote">Local accounts are only on this computer. Nomi is not hosted on the internet yet.</p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
